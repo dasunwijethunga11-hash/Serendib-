@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serendib Estates | Exceptional Ceylon Tea, Crafted in Sri Lanka</title>
+  <meta name="description" content="Discover Serendib Estates — luxury single-origin Ceylon tea, artisanal blends, bulk tea export, and bespoke private labeling crafted in Sri Lanka." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0F291E',
+            emeraldRich: '#163829',
+            charcoal: '#141816',
+            gold: '#C8A96A',
+            goldLight: '#DFC690',
+            ivory: '#F8F5EF',
+            ivoryDark: '#EFEAE0',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Subtle Editorial Enhancements */
+    body {
+      background-color: #F8F5EF;
+      color: #141816;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Reveal Animation Classes */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Scroll Line in Hero */
+    @keyframes scrollPulse {
+      0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      40% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      60% { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+    .animate-scroll-line {
+      animation: scrollPulse 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    /* Hide scrollbar for horizontal category filter on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-emeraldDeep">
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVIGATION BAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 bg-transparent py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      
+      <!-- Brand Emblem & Wordmark -->
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center bg-emeraldDeep/40 backdrop-blur-sm group-hover:border-gold transition-colors">
+          <!-- Minimalist Tea Leaf SVG Emblem -->
+          <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl tracking-[0.16em] font-semibold text-white leading-none">SERENDIB</span>
+          <span class="text-[10px] tracking-[0.32em] text-gold uppercase mt-1">Estates &bull; Ceylon</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs tracking-[0.18em] uppercase text-white/85 font-medium">
+        <a href="#our-world" class="hover:text-gold transition-colors py-2">Our World</a>
+        <a href="#collections" class="hover:text-gold transition-colors py-2">Collections</a>
+        <a href="#b2b-export" class="hover:text-gold transition-colors py-2">B2B &amp; Export</a>
+        <a href="#sustainability" class="hover:text-gold transition-colors py-2">Sustainability</a>
+        <a href="#contact" class="hover:text-gold transition-colors py-2">Contact</a>
+      </nav>
+
+      <!-- Right Actions: Cart + Request Quote + Mobile Menu -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <!-- Cart Button -->
+        <button id="cartBtn" aria-label="Open Shopping Cart" class="relative p-2.5 text-white hover:text-gold transition-colors rounded-full hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span id="cartBadge" class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-gold text-emeraldDeep text-[11px] font-bold flex items-center justify-center transition-transform scale-100">0</span>
+        </button>
+
+        <!-- Request a Quote (Desktop) -->
+        <button onclick="openQuoteModal('Bulk Export')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold text-gold text-xs tracking-[0.15em] uppercase font-medium hover:bg-gold hover:text-emeraldDeep transition-all duration-300">
+          Request a Quote
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" aria-label="Open Menu" class="lg:hidden p-2.5 text-white hover:text-gold transition-colors rounded-full hover:bg-white/10">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobileDrawerBackdrop" class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <aside id="mobileDrawerPanel" class="absolute top-0 right-0 h-full w-4/5 max-w-sm bg-emeraldDeep text-white p-8 flex flex-col justify-between translate-x-full transition-transform duration-300 border-l border-gold/20">
+      <div>
+        <div class="flex items-center justify-between pb-6 border-b border-white/10">
+          <span class="font-serif text-xl tracking-[0.16em] text-gold">SERENDIB ESTATES</span>
+          <button id="closeMobileDrawer" aria-label="Close Menu" class="p-2 text-white/70 hover:text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mt-8 flex flex-col gap-5 text-sm tracking-[0.2em] uppercase">
+          <a href="#our-world" class="mobile-nav-link py-2 border-b border-white/5 hover:text-gold transition-colors">Our World</a>
+          <a href="#collections" class="mobile-nav-link py-2 border-b border-white/5 hover:text-gold transition-colors">Collections</a>
+          <a href="#b2b-export" class="mobile-nav-link py-2 border-b border-white/5 hover:text-gold transition-colors">B2B &amp; Export</a>
+          <a href="#sustainability" class="mobile-nav-link py-2 border-b border-white/5 hover:text-gold transition-colors">Sustainability</a>
+          <a href="#contact" class="mobile-nav-link py-2 border-b border-white/5 hover:text-gold transition-colors">Contact</a>
+        </nav>
+      </div>
+      <div class="pt-6 border-t border-white/10 space-y-4">
+        <button onclick="closeMobileMenu(); openQuoteModal('Bulk Export');" class="w-full py-3.5 rounded-full bg-gold text-emeraldDeep text-xs tracking-[0.18em] uppercase font-semibold hover:bg-goldLight transition-colors">
+          Request a Quote
+        </button>
+        <p class="text-xs text-white/50 text-center">Colombo &bull; Nuwara Eliya, Sri Lanka</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =========================================================
+       2. FULL-VIEWPORT EDITORIAL HERO SECTION
+  ========================================================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-charcoal">
+    <!-- Atmospheric Sri Lankan Tea Plantation Background -->
+    <img
+      src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=2000&q=85"
+      onerror="this.src='https://placehold.co/1920x1080/0F291E/C8A96A?text=Serendib+Estates+Ceylon+Tea'"
+      alt="Misty Sri Lankan tea plantation hills in Ceylon"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+    />
+    <!-- Rich Dark Editorial Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-charcoal/75 via-emeraldDeep/60 to-charcoal/90"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 pb-20">
+      <p class="text-xs sm:text-sm tracking-[0.35em] uppercase text-gold font-medium mb-6 reveal active">
+        The Essence of Ceylon
+      </p>
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium text-white leading-[1.1] tracking-tight mb-6 reveal active">
+        Exceptional Ceylon Tea,<br class="hidden sm:block" />
+        <span class="italic text-goldLight font-normal">Crafted in Sri Lanka</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-white/80 font-light leading-relaxed mb-10 reveal active">
+        Hand-plucked from misty high-grown estates and thoughtfully curated by master tea tasters. Experience single-origin purity and timeless Sri Lankan heritage in every cup.
+      </p>
+
+      <!-- Dual CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal active">
+        <a href="#collections" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-emeraldDeep text-xs tracking-[0.2em] uppercase font-semibold hover:bg-goldLight transition-all duration-300 shadow-lg shadow-black/25">
+          Explore Our Teas
+        </a>
+        <a href="#our-world" class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/40 text-white text-xs tracking-[0.2em] uppercase font-medium hover:border-gold hover:text-gold transition-all duration-300 backdrop-blur-sm">
+          Discover Our World
+        </a>
+      </div>
+    </div>
+
+    <!-- Subtle Animated Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
+      <span class="text-[10px] tracking-[0.3em] uppercase text-white/60">Scroll</span>
+      <div class="w-px h-12 bg-white/20 overflow-hidden">
+        <div class="w-full h-full bg-gold animate-scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. ONLINE STORE SPOTLIGHT BANNER
+  ========================================================== -->
+  <section class="py-20 lg:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center bg-white rounded-3xl overflow-hidden shadow-sm border border-gold/20 reveal">
+        <!-- Left Artisanal Pouring Photography -->
+        <div class="lg:col-span-6 h-80 sm:h-96 lg:h-full min-h-[420px] relative overflow-hidden group">
+          <img
+            src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1200&q=85"
+            onerror="this.src='https://placehold.co/900x700/0F291E/C8A96A?text=Artisanal+Ceylon+Tea'"
+            alt="Artisanal Ceylon tea being poured into a glass cup"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
+          />
+          <div class="absolute top-6 left-6 bg-emeraldDeep/90 backdrop-blur-md text-gold text-[11px] tracking-[0.22em] uppercase px-4 py-2 rounded-full">
+            Online Boutique
+          </div>
+        </div>
+
+        <!-- Right Storytelling Copy -->
+        <div class="lg:col-span-6 p-8 sm:p-12 lg:p-16">
+          <span class="text-xs tracking-[0.28em] uppercase text-gold font-semibold">Direct From Estate To Cup</span>
+          <h2 class="font-serif text-3xl sm:text-5xl text-emeraldDeep font-medium mt-3 mb-6 leading-tight">
+            Experience True Ceylon Flavors
+          </h2>
+          <p class="text-charcoal/75 leading-relaxed mb-6 font-light">
+            From the crisp, floral golden liquors of Nuwara Eliya to the brisk, amber brilliance of Uva and Dimbula, our boutique brings Sri Lanka’s most coveted harvests directly to your table—sealed at origin for peak aroma and freshness.
+          </p>
+          <div class="grid grid-cols-2 gap-6 py-6 border-y border-emeraldDeep/10 mb-8">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl text-emeraldDeep font-semibold">100%</p>
+              <p class="text-xs uppercase tracking-[0.15em] text-charcoal/60 mt-1">Pure Ceylon Origin</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl text-emeraldDeep font-semibold">7 Days</p>
+              <p class="text-xs uppercase tracking-[0.15em] text-charcoal/60 mt-1">Estate-to-Pack Freshness</p>
+            </div>
+          </div>
+          <a href="#collections" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-emeraldDeep text-white text-xs tracking-[0.2em] uppercase font-medium hover:bg-emeraldRich transition-colors">
+            Shop Now
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. 'DISCOVER OUR WORLD' — NUMBERED STORYTELLING GRID (02-06)
+  ========================================================== -->
+  <section id="our-world" class="py-20 lg:py-28 bg-emeraldDeep text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+        <div>
+          <span class="text-xs tracking-[0.3em] uppercase text-gold font-medium">Heritage &amp; Philosophy</span>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium mt-3">Discover Our World</h2>
+        </div>
+        <p class="max-w-md text-white/70 font-light text-sm sm:text-base leading-relaxed">
+          Five pillars define every leaf we harvest—from high-altitude terroir and master blending to ethical stewardship and global partnerships.
+        </p>
+      </div>
+
+      <!-- Numbered Editorial Cards Grid -->
+      <div id="storyGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Populated dynamically via JS for clean modal integration -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. 'THE ART OF CEYLON TEA' — INTERACTIVE COLLECTIONS & SHOP
+  ========================================================== -->
+  <section id="collections" class="py-20 lg:py-28 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="text-xs tracking-[0.3em] uppercase text-gold font-semibold">Curated Boutique</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl text-emeraldDeep font-medium mt-3 mb-4">
+          The Art of Ceylon Tea
+        </h2>
+        <p class="text-charcoal/70 font-light">
+          Explore our signature single-estate harvests, rare artisanal blends, and luxury gift caddies.
+        </p>
+      </div>
+
+      <!-- Filterable Category Tabs -->
+      <div class="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-4 mb-10 reveal" id="categoryTabs">
+        <!-- Tabs rendered by JS -->
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Products rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. BRAND TRUST & HIGHLIGHTS STRIP
+  ========================================================== -->
+  <section id="sustainability" class="py-16 bg-white border-y border-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 reveal">
+        
+        <!-- Highlight 1 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 22c4-4 8-7.5 8-12a8 8 0 10-16 0c0 4.5 4 8 8 12z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0-6l-2.5 2.5M12 10l2.5 2.5" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-emeraldDeep">100% Natural Pure Ceylon</h3>
+            <p class="text-xs text-charcoal/65 mt-1 leading-relaxed">Zero artificial additives, packed fresh at origin in Sri Lanka.</p>
+          </div>
+        </div>
+
+        <!-- Highlight 2 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-emeraldDeep">Authentic Origin</h3>
+            <p class="text-xs text-charcoal/65 mt-1 leading-relaxed">Traceable to renowned Sri Lankan high, mid, and low-grown estates.</p>
+          </div>
+        </div>
+
+        <!-- Highlight 3 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-emeraldDeep">Handpicked Leaves</h3>
+            <p class="text-xs text-charcoal/65 mt-1 leading-relaxed">Only two tender leaves and a bud, ethically harvested by skilled artisans.</p>
+          </div>
+        </div>
+
+        <!-- Highlight 4 -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/40 flex items-center justify-center shrink-0 text-gold">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-semibold text-emeraldDeep">Worldwide Delivery</h3>
+            <p class="text-xs text-charcoal/65 mt-1 leading-relaxed">Fast, climate-protected air &amp; sea logistics to over 45 countries.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. 'CEYLON TEA, READY FOR THE WORLD' — B2B & CERTIFICATIONS
+  ========================================================== -->
+  <section id="b2b-export" class="py-20 lg:py-28 bg-charcoal text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs tracking-[0.3em] uppercase text-gold font-medium">Global Trade &amp; OEM Solutions</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium mt-3 mb-5">
+          Ceylon Tea, Ready for the World
+        </h2>
+        <p class="text-white/70 font-light leading-relaxed">
+          We partner with luxury hotels, specialty retailers, and international tea brands to deliver consistent, certified Sri Lankan tea at scale.
+        </p>
+      </div>
+
+      <!-- Certification & Trust Badges -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14 reveal">
+        <div class="p-6 rounded-2xl bg-emeraldDeep/40 border border-gold/20 text-center">
+          <span class="inline-block text-gold font-serif text-2xl font-semibold mb-2">Award-Winning Quality</span>
+          <p class="text-xs text-white/65 leading-relaxed">Recognized at international tea tastings for single-estate excellence and master blending.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-emeraldDeep/40 border border-gold/20 text-center">
+          <span class="inline-block text-gold font-serif text-2xl font-semibold mb-2">Certified Excellence</span>
+          <p class="text-xs text-white/65 leading-relaxed">ISO 22000, HACCP, GMP, and Lion Logo certified facilities ensuring global food safety.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-emeraldDeep/40 border border-gold/20 text-center">
+          <span class="inline-block text-gold font-serif text-2xl font-semibold mb-2">Global Reach</span>
+          <p class="text-xs text-white/65 leading-relaxed">Seamless export documentation and bespoke logistics to Europe, Middle East, Asia &amp; Americas.</p>
+        </div>
+      </div>
+
+      <!-- Two Prominent B2B Feature Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal">
+        <!-- Card 1: Bulk Tea Export -->
+        <div class="rounded-3xl bg-gradient-to-br from-emeraldDeep to-charcoal border border-gold/30 p-8 sm:p-12 flex flex-col justify-between group hover:border-gold transition-colors">
+          <div>
+            <span class="text-xs tracking-[0.25em] uppercase text-gold font-semibold">01 / Wholesale Supply</span>
+            <h3 class="font-serif text-3xl sm:text-4xl text-white mt-3 mb-4">Bulk Tea Export</h3>
+            <p class="text-white/70 font-light leading-relaxed mb-6">
+              Direct sourcing from the Colombo Tea Auction and partner estates. Available in multi-wall kraft paper sacks, foil-lined cartons, and custom grades (OP1, BOPF, FBOP, Silver Tips, Green Tea).
+            </p>
+            <ul class="space-y-2.5 text-sm text-white/80 mb-8">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Custom master-blending &amp; sample matching</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Full phytosanitary &amp; origin documentation</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Flexible MOQs for air or FCL/LCL sea freight</li>
+            </ul>
+          </div>
+          <button onclick="openQuoteModal('Bulk Export')" class="w-full sm:w-auto self-start px-7 py-3.5 rounded-full bg-gold text-emeraldDeep text-xs tracking-[0.2em] uppercase font-semibold hover:bg-goldLight transition-colors">
+            Inquire for Bulk Export
+          </button>
+        </div>
+
+        <!-- Card 2: Private Labeling -->
+        <div class="rounded-3xl bg-gradient-to-br from-emeraldDeep to-charcoal border border-gold/30 p-8 sm:p-12 flex flex-col justify-between group hover:border-gold transition-colors">
+          <div>
+            <span class="text-xs tracking-[0.25em] uppercase text-gold font-semibold">02 / Turnkey OEM</span>
+            <h3 class="font-serif text-3xl sm:text-4xl text-white mt-3 mb-4">Private Labeling</h3>
+            <p class="text-white/70 font-light leading-relaxed mb-6">
+              Launch your own luxury tea brand with end-to-end packaging, recipe development, and compliance. Crafted in Sri Lanka to carry the prestigious Pure Ceylon Tea mark.
+            </p>
+            <ul class="space-y-2.5 text-sm text-white/80 mb-8">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Loose leaf caddies, pouches &amp; gift tins</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Double-chamber string &amp; tag tea bags</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Biodegradable luxury silk/PLA pyramid bags</li>
+            </ul>
+          </div>
+          <button onclick="openQuoteModal('Private Label')" class="w-full sm:w-auto self-start px-7 py-3.5 rounded-full border border-gold text-gold text-xs tracking-[0.2em] uppercase font-semibold hover:bg-gold hover:text-emeraldDeep transition-colors">
+            Start Your Private Label
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. LUXURY DARK-EMERALD FOOTER
+  ========================================================== -->
+  <footer id="contact" class="bg-emeraldDeep text-white pt-20 pb-10 border-t border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Newsletter & Brand Top Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center">
+              <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-serif text-2xl tracking-[0.16em] font-semibold block leading-none">SERENDIB</span>
+              <span class="text-[10px] tracking-[0.32em] text-gold uppercase">Estates &bull; Ceylon</span>
+            </div>
+          </div>
+          <p class="text-white/65 text-sm font-light leading-relaxed max-w-sm">
+            Crafting exceptional single-origin Ceylon teas from Sri Lanka’s misty highlands for discerning palates and global partners.
+          </p>
+        </div>
+
+        <!-- Newsletter Form -->
+        <div class="lg:col-span-7 flex flex-col justify-center">
+          <h3 class="font-serif text-2xl sm:text-3xl text-goldLight mb-2">Join the Tea Journal</h3>
+          <p class="text-white/65 text-sm font-light mb-5">Receive seasonal harvest releases, tasting notes, and exclusive invitations.</p>
+          <form id="newsletterForm" class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              id="newsletterEmail"
+              required
+              placeholder="Enter your email address"
+              class="flex-1 px-5 py-3.5 rounded-full bg-white/5 border border-white/20 text-white placeholder-white/40 text-sm focus:outline-none focus:border-gold transition-colors"
+            />
+            <button type="submit" class="px-8 py-3.5 rounded-full bg-gold text-emeraldDeep text-xs tracking-[0.2em] uppercase font-semibold hover:bg-goldLight transition-colors shrink-0">
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletterMsg" class="text-xs text-gold mt-3 hidden"></p>
+        </div>
+      </div>
+
+      <!-- Sitemap Columns -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 py-14 border-b border-white/10 text-sm">
+        <div>
+          <h4 class="text-xs tracking-[0.22em] uppercase text-gold font-semibold mb-5">Shop</h4>
+          <ul class="space-y-3 text-white/70 font-light">
+            <li><a href="#collections" class="hover:text-gold transition-colors">Luxury Collection</a></li>
+            <li><a href="#collections" class="hover:text-gold transition-colors">Pure Origin Estates</a></li>
+            <li><a href="#collections" class="hover:text-gold transition-colors">Specialty Blends</a></li>
+            <li><a href="#collections" class="hover:text-gold transition-colors">Gift of Teas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs tracking-[0.22em] uppercase text-gold font-semibold mb-5">Our World</h4>
+          <ul class="space-y-3 text-white/70 font-light">
+            <li><a href="#our-world" class="hover:text-gold transition-colors">Tea Estates</a></li>
+            <li><a href="#our-world" class="hover:text-gold transition-colors">Tea Experience</a></li>
+            <li><a href="#our-world" class="hover:text-gold transition-colors">Quality Standards</a></li>
+            <li><a href="#sustainability" class="hover:text-gold transition-colors">Sustainability</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs tracking-[0.22em] uppercase text-gold font-semibold mb-5">Export &amp; B2B</h4>
+          <ul class="space-y-3 text-white/70 font-light">
+            <li><button onclick="openQuoteModal('Bulk Export')" class="hover:text-gold transition-colors text-left">Bulk Tea Export</button></li>
+            <li><button onclick="openQuoteModal('Private Label')" class="hover:text-gold transition-colors text-left">Private Labeling</button></li>
+            <li><button onclick="openQuoteModal('Wholesale')" class="hover:text-gold transition-colors text-left">HoReCa &amp; Wholesale</button></li>
+            <li><a href="#b2b-export" class="hover:text-gold transition-colors">Certifications</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs tracking-[0.22em] uppercase text-gold font-semibold mb-5">Contact</h4>
+          <ul class="space-y-3 text-white/70 font-light">
+            <li>42 Ward Place, Colombo 07,<br/>Sri Lanka</li>
+            <li><a href="mailto:export@serendibestates.lk" class="hover:text-gold transition-colors">export@serendibestates.lk</a></li>
+            <li><a href="tel:+94112345678" class="hover:text-gold transition-colors">+94 11 234 5678</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Socials -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+        <p>&copy; <span id="yearSpan"></span> Serendib Estates (Pvt) Ltd. All rights reserved. Crafted in Sri Lanka.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" aria-label="Instagram" class="hover:text-gold transition-colors">Instagram</a>
+          <a href="#" aria-label="LinkedIn" class="hover:text-gold transition-colors">LinkedIn</a>
+          <a href="#" aria-label="Facebook" class="hover:text-gold transition-colors">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       9. INTERACTIVE MODALS & SLIDE-OUT CART DRAWER
+  ========================================================== -->
+
+  <!-- A. SLIDE-OUT SHOPPING CART DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-charcoal/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <aside id="cartPanel" class="absolute top-0 right-0 h-full w-full max-w-md bg-ivory text-charcoal shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+      <!-- Cart Header -->
+      <div class="p-6 bg-emeraldDeep text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl">Your Tea Selection</h3>
+          <p class="text-xs text-gold tracking-[0.15em] uppercase mt-0.5">Packed Fresh in Sri Lanka</p>
+        </div>
+        <button id="closeCartBtn" aria-label="Close Cart" class="p-2 text-white/70 hover:text-gold transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Cart Footer / Checkout -->
+      <div class="p-6 bg-white border-t border-gold/25">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm text-charcoal/70">Subtotal</span>
+          <span id="cartSubtotal" class="font-serif text-2xl font-semibold text-emeraldDeep">$0.00</span>
+        </div>
+        <p class="text-xs text-charcoal/50 mb-5">Complimentary worldwide shipping on orders over $90.</p>
+        <button id="checkoutBtn" class="w-full py-4 rounded-full bg-emeraldDeep text-white text-xs tracking-[0.2em] uppercase font-semibold hover:bg-emeraldRich transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+          Proceed to Demo Checkout
+        </button>
+        <div id="checkoutFeedback" class="hidden mt-4 p-4 rounded-xl bg-emeraldDeep/10 border border-emeraldDeep/20 text-emeraldDeep text-xs leading-relaxed"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- B. STORY DETAIL MODAL (OUR WORLD CARDS 02–06) -->
+  <div id="storyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="storyModalBackdrop" class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-ivory rounded-3xl overflow-hidden shadow-2xl border border-gold/30 max-h-[90vh] flex flex-col">
+      <div class="relative h-56 sm:h-64 shrink-0">
+        <img id="storyModalImg" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-emeraldDeep via-emeraldDeep/40 to-transparent"></div>
+        <button onclick="closeStoryModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-charcoal/60 text-white hover:text-gold flex items-center justify-center backdrop-blur-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="absolute bottom-5 left-6 right-6 text-white">
+          <span id="storyModalEyebrow" class="text-xs tracking-[0.25em] uppercase text-gold font-semibold"></span>
+          <h3 id="storyModalTitle" class="font-serif text-3xl sm:text-4xl mt-1"></h3>
+        </div>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-4 text-charcoal/80 leading-relaxed text-sm sm:text-base">
+        <p id="storyModalBody"></p>
+        <div class="pt-4 border-t border-gold/20 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-xs uppercase tracking-[0.2em] text-emeraldDeep font-semibold">Serendib Estates Heritage</span>
+          <button onclick="closeStoryModal()" class="px-6 py-2.5 rounded-full bg-emeraldDeep text-white text-xs tracking-[0.18em] uppercase hover:bg-emeraldRich transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C. B2B 'REQUEST A QUOTE' MODAL -->
+  <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="quoteModalBackdrop" class="absolute inset-0 bg-charcoal/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-xl bg-ivory rounded-3xl overflow-hidden shadow-2xl border border-gold/30 max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="p-6 sm:p-8 bg-emeraldDeep text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] tracking-[0.28em] uppercase text-gold font-semibold">B2B &amp; Export Desk</span>
+          <h3 class="font-serif text-3xl mt-1">Request a Quote</h3>
+        </div>
+        <button onclick="closeQuoteModal()" aria-label="Close Quote Modal" class="p-2 text-white/70 hover:text-gold">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="quoteForm" class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-emeraldDeep font-semibold mb-1.5">Full Name *</label>
+            <input type="text" id="qName" required placeholder="Jane Perera" class="w-full px-4 py-3 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-emeraldDeep font-semibold mb-1.5">Company / Brand *</label>
+            <input type="text" id="qCompany" required placeholder="Luxury Tea Co." class="w-full px-4 py-3 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-emeraldDeep font-semibold mb-1.5">Business Email *</label>
+            <input type="email" id="qEmail" required placeholder="procurement@company.com" class="w-full px-4 py-3 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-emeraldDeep font-semibold mb-1.5">Inquiry Type *</label>
+            <select id="qType" class="w-full px-4 py-3 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold">
+              <option value="Bulk Export">Bulk Tea Export</option>
+              <option value="Private Label">Private Labeling (OEM)</option>
+              <option value="Wholesale">HoReCa / Wholesale</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-[0.15em] text-emeraldDeep font-semibold mb-1.5">Packaging Preference</label>
+          <select id="qPackaging" class="w-full px-4 py-3 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold">
+            <option value="Bulk Kraft Sacks / Cartons">Bulk Kraft Sacks / Foil-Lined Cartons</option>
+            <option value="Luxury Loose Leaf Caddies">Luxury Loose Leaf Caddies / Tins</option>
+            <option value="String & Tag Tea Bags">Double-Chamber String &amp; Tag Tea Bags</option>
+            <option value="Biodegradable Pyramid Bags">Biodegradable Luxury Pyramid Bags</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-[0.15em] text-emeraldDeep font-semibold mb-1.5">Estimated Volume &amp; Requirements *</label>
+          <textarea id="qMessage" rows="3" required placeholder="Share your target tea grades, destination port, or private label requirements..." class="w-full px-4 py-3 rounded-xl bg-white border border-emeraldDeep/15 text-sm focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <div id="quoteFeedback" class="hidden p-4 rounded-xl bg-emeraldDeep/10 border border-emeraldDeep/25 text-emeraldDeep text-xs leading-relaxed"></div>
+
+        <button type="submit" class="w-full py-4 rounded-full bg-emeraldDeep text-white text-xs tracking-[0.2em] uppercase font-semibold hover:bg-emeraldRich transition-colors">
+          Submit Export Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, INTERACTIVITY, CART & ANIMATIONS
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATA: 'DISCOVER OUR WORLD' STORYTELLING CARDS (02-06)
+    // ---------------------------------------------------------
+    const stories = [
+      {
+        num: '02',
+        eyebrow: 'FROM THE HILLS OF CEYLON',
+        title: 'Tea Estates',
+        excerpt: 'High-grown, hand-selected leaves nurtured by misty mountain mornings and tropical rains.',
+        image: 'https://images.unsplash.com/photo-1546874177-9e664107314e?auto=format&fit=crop&w=900&q=80',
+        fullText: 'Nestled between 4,000 and 6,000 feet above sea level in Nuwara Eliya, Dimbula, and Uva, our partner estates benefit from cool mountain mists and mineral-rich highland soils. Each flush is carefully timed and hand-plucked—selecting only the tender bud and top two leaves to preserve delicate floral aromatics and bright golden liquors.'
+      },
+      {
+        num: '03',
+        eyebrow: 'MORE THAN TEA',
+        title: 'Tea Experience',
+        excerpt: 'A multi-sensory culinary journey celebrating ritual, aroma, and Sri Lankan hospitality.',
+        image: 'https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=900&q=80',
+        fullText: 'At Serendib Estates, tea is an invitation to pause. From fine dining tea pairings to curated tasting flights, we craft blends that awaken the senses—pairing single-origin black and green teas with real Ceylon cinnamon, cardamom, rose petals, and bergamot.'
+      },
+      {
+        num: '04',
+        eyebrow: 'UNCOMPROMISING STANDARDS',
+        title: 'Quality',
+        excerpt: 'Rigorous quality control, ISO-certified facilities, and decades of master tasting expertise.',
+        image: 'https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=900&q=80',
+        fullText: 'Every batch is cupped, evaluated, and graded by our senior tea tasters in Colombo before blending. Operating under ISO 22000, HACCP, and GMP standards, we ensure complete traceability from garden invoice to sealed export carton.'
+      },
+      {
+        num: '05',
+        eyebrow: 'SUSTAINABILITY & KINDNESS',
+        title: 'Our Purpose',
+        excerpt: 'Deep respect for the land, biodiversity, and the estate communities who craft our tea.',
+        image: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80',
+        fullText: 'True luxury is regenerative. We champion ethical wages, community education programs, solar-powered withering facilities, and biodegradable packaging—protecting Sri Lanka’s fragile highland ecosystems for generations to come.'
+      },
+      {
+        num: '06',
+        eyebrow: 'B2B & PRIVATE LABEL',
+        title: 'Partner With Us',
+        excerpt: 'Global bulk export and bespoke private labeling tailored for luxury hospitality & retail.',
+        image: 'https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format&fit=crop&w=900&q=80',
+        fullText: 'Whether you require bulk single-origin Ceylon tea or turnkey private label collections in luxury caddies and biodegradable pyramid bags, our export desk delivers seamless compliance, custom blending, and worldwide logistics.'
+      }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. DATA: TEA COLLECTIONS & SHOP PRODUCTS
+    // ---------------------------------------------------------
+    const categories = ['All', 'Luxury Collection', 'Pure Origin', 'Specialty', 'Natural Wellness', 'Gift of Teas'];
+
+    const products = [
+      {
+        id: 'ceylon-silver-tips',
+        name: 'Ceylon Silver Tips',
+        category: 'Luxury Collection',
+        origin: 'Nuwara Eliya',
+        notes: 'Delicate honey, white peach & pine',
+        weight: '100g',
+        price: 42.00,
+        image: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'nuwara-eliya-op1',
+        name: 'Highland Estate OP1',
+        category: 'Pure Origin',
+        origin: 'Nuwara Eliya',
+        notes: 'Crisp cypress, floral & golden liquor',
+        weight: '200g',
+        price: 26.00,
+        image: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'uva-highlands-bop',
+        name: 'Uva Seasonal Reserve',
+        category: 'Pure Origin',
+        origin: 'Uva',
+        notes: 'Exotic wintergreen, brisk & malty',
+        weight: '200g',
+        price: 24.00,
+        image: 'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'royal-earl-grey',
+        name: 'Royal Ceylon Earl Grey',
+        category: 'Specialty',
+        origin: 'Dimbula',
+        notes: 'Calabrian bergamot & blue cornflower',
+        weight: '100g',
+        price: 22.00,
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'ceylon-spice-wellness',
+        name: 'Ceylon Cinnamon & Ginger',
+        category: 'Natural Wellness',
+        origin: 'Ruhuna',
+        notes: 'Warm alba cinnamon, zesty root & honey',
+        weight: '100g',
+        price: 21.00,
+        image: 'https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'imperial-tasting-chest',
+        name: 'The Imperial Tasting Chest',
+        category: 'Gift of Teas',
+        origin: 'Multi-Origin',
+        notes: '4 signature caddies in a keepsake box',
+        weight: '200g',
+        price: 68.00,
+        image: 'https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // Application State
+    let activeCategory = 'All';
+    let cart = [];
+
+    // ---------------------------------------------------------
+    // 3. RENDER 'DISCOVER OUR WORLD' CARDS
+    // ---------------------------------------------------------
+    function renderStories() {
+      const grid = document.getElementById('storyGrid');
+      grid.innerHTML = stories.map((story, idx) => `
+        <article class="group relative rounded-3xl overflow-hidden bg-charcoal border border-gold/25 hover:border-gold transition-all duration-500 flex flex-col justify-between min-h-[380px] reveal ${idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''}">
+          <!-- Background Image with Hover Zoom -->
+          <div class="absolute inset-0">
+            <img
+              src="${story.image}"
+              onerror="this.src='https://placehold.co/800x600/0F291E/C8A96A?text=${encodeURIComponent(story.title)}'"
+              alt="${story.title}"
+              class="w-full h-full object-cover opacity-55 group-hover:scale-110 group-hover:opacity-45 transition-all duration-1000"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-emeraldDeep/70 to-transparent"></div>
+          </div>
+
+          <!-- Top Number Badge -->
+          <div class="relative z-10 p-7 flex items-center justify-between">
+            <span class="font-serif text-3xl text-gold/90 font-light">${story.num}</span>
+            <span class="text-[10px] tracking-[0.22em] uppercase text-white/75 border border-white/20 px-3 py-1 rounded-full backdrop-blur-sm">${story.eyebrow}</span>
+          </div>
+
+          <!-- Bottom Content -->
+          <div class="relative z-10 p-7 pt-16">
+            <h3 class="font-serif text-3xl text-white font-medium mb-2">${story.title}</h3>
+            <p class="text-sm text-white/75 font-light leading-relaxed mb-6">${story.excerpt}</p>
+            <button onclick="openStoryModal(${idx})" class="inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-gold font-semibold group-hover:gap-3 transition-all">
+              Discover more
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 4. RENDER CATEGORY TABS & PRODUCT GRID
+    // ---------------------------------------------------------
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-5 py-2.5 rounded-full text-xs tracking-[0.14em] uppercase font-medium whitespace-nowrap transition-all duration-300 ${
+              isActive
+                ? 'bg-emeraldDeep text-gold shadow-md'
+                : 'bg-white text-charcoal/70 border border-emeraldDeep/15 hover:border-gold hover:text-emeraldDeep'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = activeCategory === 'All'
+        ? products
+        : products.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-gold/20 hover:border-gold/60 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col group">
+          <!-- Product Image -->
+          <div class="relative h-64 overflow-hidden bg-ivoryDark">
+            <img
+              src="${p.image}"
+              onerror="this.src='https://placehold.co/600x500/0F291E/C8A96A?text=${encodeURIComponent(p.name)}'"
+              alt="${p.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
+            <span class="absolute top-4 left-4 bg-emeraldDeep/90 backdrop-blur-sm text-gold text-[10px] tracking-[0.2em] uppercase px-3.5 py-1.5 rounded-full">
+              ${p.origin}
+            </span>
+            <span class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm text-emeraldDeep text-[11px] font-semibold px-3 py-1 rounded-full">
+              ${p.weight}
+            </span>
+          </div>
+
+          <!-- Product Info -->
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] tracking-[0.18em] uppercase text-gold font-semibold">${p.category}</p>
+              <h3 class="font-serif text-2xl text-emeraldDeep font-semibold mt-1">${p.name}</h3>
+              <p class="text-xs text-charcoal/65 mt-2 font-light leading-relaxed">${p.notes}</p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-emeraldDeep/10 flex items-center justify-between gap-4">
+              <span class="font-serif text-2xl font-semibold text-emeraldDeep">$${p.price.toFixed(2)}</span>
+              <button
+                onclick="addToCart('${p.id}')"
+                class="px-5 py-2.5 rounded-full bg-emeraldDeep text-white text-xs tracking-[0.16em] uppercase font-medium hover:bg-gold hover:text-emeraldDeep transition-colors"
+              >
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. SHOPPING CART LOGIC & DRAWER
+    // ---------------------------------------------------------
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      badge.textContent = totalQty;
+      subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      checkoutBtn.disabled = cart.length === 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <p class="font-serif text-2xl text-emeraldDeep/60">Your selection is empty</p>
+            <p class="text-xs text-charcoal/50 mt-2">Explore our single-origin Ceylon teas to begin.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-4 p-4 rounded-2xl bg-white border border-gold/20 items-center">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-serif text-lg text-emeraldDeep font-semibold truncate">${item.name}</h4>
+            <p class="text-[11px] text-charcoal/55">${item.origin} &bull; ${item.weight}</p>
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center gap-2 border border-emeraldDeep/15 rounded-full px-2 py-0.5">
+                <button onclick="updateQty('${item.id}', -1)" class="w-5 h-5 text-xs font-bold text-emeraldDeep hover:text-gold">-</button>
+                <span class="text-xs font-medium w-4 text-center">${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)" class="w-5 h-5 text-xs font-bold text-emeraldDeep hover:text-gold">+</button>
+              </div>
+              <span class="font-serif text-base font-semibold text-emeraldDeep">$${(item.price * item.qty).toFixed(2)}</span>
+            </div>
+          </div>
+          <button onclick="removeFromCart('${item.id}')" aria-label="Remove item" class="text-charcoal/35 hover:text-red-600 p-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Cart Drawer Open / Close
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartPanel = document.getElementById('cartPanel');
+
+    function openCart() {
+      document.getElementById('checkoutFeedback').classList.add('hidden');
+      cartDrawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartBackdrop.classList.remove('opacity-0');
+        cartPanel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.add('opacity-0');
+      cartPanel.classList.add('translate-x-full');
+      setTimeout(() => cartDrawer.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    // Demo Checkout Confirmation
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      const feedback = document.getElementById('checkoutFeedback');
+      feedback.innerHTML = `<strong>Demo Order Confirmed!</strong> Thank you for experiencing Serendib Estates. In a live store, you would now be directed to secure payment processing.`;
+      feedback.classList.remove('hidden');
+      cart = [];
+      updateCartUI();
+    });
+
+    // ---------------------------------------------------------
+    // 6. STORY DETAIL MODAL
+    // ---------------------------------------------------------
+    function openStoryModal(index) {
+      const s = stories[index];
+      document.getElementById('storyModalImg').src = s.image;
+      document.getElementById('storyModalEyebrow').textContent = `${s.num} — ${s.eyebrow}`;
+      document.getElementById('storyModalTitle').textContent = s.title;
+      document.getElementById('storyModalBody').textContent = s.fullText;
+      const modal = document.getElementById('storyModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStoryModal() {
+      const modal = document.getElementById('storyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('storyModalBackdrop').addEventListener('click', closeStoryModal);
+
+    // ---------------------------------------------------------
+    // 7. B2B QUOTE MODAL
+    // ---------------------------------------------------------
+    function openQuoteModal(defaultType = 'Bulk Export') {
+      document.getElementById('qType').value = defaultType;
+      document.getElementById('quoteFeedback').classList.add('hidden');
+      const modal = document.getElementById('quoteModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQuoteModal() {
+      const modal = document.getElementById('quoteModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.getElementById('quoteModalBackdrop').addEventListener('click', closeQuoteModal);
+
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('qName').value.trim();
+      const type = document.getElementById('qType').value;
+      const feedback = document.getElementById('quoteFeedback');
+      feedback.innerHTML = `<strong>Thank you, ${name}.</strong> Your <em>${type}</em> inquiry has been received by our Colombo Export Desk. A specialist will respond within 24 business hours.`;
+      feedback.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // ---------------------------------------------------------
+    // 8. MOBILE MENU DRAWER & STICKY NAVBAR
+    // ---------------------------------------------------------
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileBackdrop = document.getElementById('mobileDrawerBackdrop');
+    const mobilePanel = document.getElementById('mobileDrawerPanel');
+
+    function openMobileMenu() {
+      mobileDrawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        mobileBackdrop.classList.remove('opacity-0');
+        mobilePanel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeMobileMenu() {
+      mobileBackdrop.classList.add('opacity-0');
+      mobilePanel.classList.add('translate-x-full');
+      setTimeout(() => mobileDrawer.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileMenu);
+    document.getElementById('closeMobileDrawer').addEventListener('click', closeMobileMenu);
+    mobileBackdrop.addEventListener('click', closeMobileMenu);
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Sticky Transparent-to-Solid Glassmorphic Navbar on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.remove('bg-transparent', 'py-5');
+        navbar.classList.add('bg-emeraldDeep/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-gold/20', 'py-3.5');
+      } else {
+        navbar.classList.add('bg-transparent', 'py-5');
+        navbar.classList.remove('bg-emeraldDeep/90', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-gold/20', 'py-3.5');
+      }
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('newsletterMsg');
+      msg.textContent = 'Welcome to the Serendib Estates Tea Journal. Your subscription is confirmed.';
+      msg.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // ---------------------------------------------------------
+    // 9. INITIALIZATION & SCROLL REVEAL OBSERVER
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearSpan').textContent = new Date().getFullYear();
+      renderStories();
+      renderCategoryTabs();
+      renderProducts();
+      updateCartUI();
+
+      // IntersectionObserver for Smooth Scroll Reveal
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
